@@ -1,486 +1,510 @@
 {
- "chapters": [
-  {
-   "id": "intro",
-   "label": "導論",
-   "title": "為什麼現代人需要原始佛法？——一部高精度的心理運作說明書",
-   "file": "content/intro.html",
-   "part": "入門篇",
-   "short": "為什麼學原始佛法"
-  },
-  {
-   "id": "ch1",
-   "label": "第一章",
-   "title": "人生的診斷書——四聖諦（問題分析與解決框架）",
-   "file": "content/ch1.html",
-   "part": "入門篇",
-   "short": "四聖諦：問題與解法"
-  },
-  {
-   "id": "ch2",
-   "label": "第二章",
-   "title": "拆解「我」是誰——五蘊與六入處（認識身心的硬體與介面）",
-   "file": "content/ch2.html",
-   "part": "入門篇",
-   "short": "五蘊與六入處"
-  },
-  {
-   "id": "ch3",
-   "label": "第三章",
-   "title": "宇宙與心理的底層演算法——緣起法（因果與系統思維）",
-   "file": "content/ch3.html",
-   "part": "入門篇",
-   "short": "緣起：因果流水線"
-  },
-  {
-   "id": "ch4",
-   "label": "第四章",
-   "title": "看清實相的兩把手術刀——三法印與「集、味、患、異、滅、離」",
-   "file": "content/ch4.html",
-   "part": "入門篇",
-   "short": "三法印與觀察法"
-  },
-  {
-   "id": "ch5",
-   "label": "第五章",
-   "title": "把佛法帶進日常——四念住與八正道（實踐與操作手冊）",
-   "file": "content/ch5.html",
-   "part": "入門篇",
-   "short": "四念住與八正道"
-  },
-  {
-   "id": "ch6",
-   "label": "第六章",
-   "title": "讓心安靜下來——止與禪定（止觀雙運的基礎訓練）",
-   "file": "content/ch6.html",
-   "part": "入門篇",
-   "short": "止與禪定"
-  },
-  {
-   "id": "ch7",
-   "label": "第七章",
-   "title": "業、輪迴與中道——佛陀如何看待人生的走向",
-   "file": "content/ch7.html",
-   "part": "入門篇",
-   "short": "業、輪迴與中道"
-  },
-  {
-   "id": "ch8",
-   "label": "第八章",
-   "title": "修行路上的障礙與輔助工具——五蓋、根律儀與慈悲喜捨",
-   "file": "content/ch8.html",
-   "part": "入門篇",
-   "short": "五蓋、根律儀、慈悲"
-  },
-  {
-   "id": "end",
-   "label": "結語",
-   "title": "從「被動反應的機器」走向「清醒自由的覺察者」",
-   "file": "content/end.html",
-   "part": "入門篇",
-   "short": "結語：整合地圖"
-  },
-  {
-   "id": "ch9",
-   "label": "第九章",
-   "title": "身念住：把心錨在身體上",
-   "file": "content/ch9.html",
-   "part": "實修篇",
-   "short": "身念住：從身體開始"
-  },
-  {
-   "id": "ch10",
-   "label": "第十章",
-   "title": "受念住：在第一支箭之後停下來",
-   "file": "content/ch10.html",
-   "part": "實修篇",
-   "short": "受念住：兩支箭"
-  },
-  {
-   "id": "ch11",
-   "label": "第十一章",
-   "title": "心念住與法念住：看天氣，也看氣象規律",
-   "file": "content/ch11.html",
-   "part": "實修篇",
-   "short": "心念住與法念住"
-  },
-  {
-   "id": "ch12",
-   "label": "第十二章",
-   "title": "正見與正思惟：先校準導航，再出發",
-   "file": "content/ch12.html",
-   "part": "實修篇",
-   "short": "正見與正思惟"
-  },
-  {
-   "id": "ch13",
-   "label": "第十三章",
-   "title": "正語、正業、正命：不製造痛苦的生活底線",
-   "file": "content/ch13.html",
-   "part": "實修篇",
-   "short": "正語、正業、正命"
-  },
-  {
-   "id": "ch14",
-   "label": "第十四章",
-   "title": "正精進、正念、正定：讓整條路持續運轉",
-   "file": "content/ch14.html",
-   "part": "實修篇",
-   "short": "精進、正念、正定"
-  },
-  {
-   "id": "ch15",
-   "label": "第十五章",
-   "title": "三學：戒定慧的整體地圖",
-   "file": "content/ch15.html",
-   "part": "實修篇",
-   "short": "戒定慧三學"
-  },
-  {
-   "id": "ch16",
-   "label": "第十六章",
-   "title": "五蘊深入：泡沫、水泡、陽焰、芭蕉、幻術",
-   "file": "content/ch16.html",
-   "part": "實修篇",
-   "short": "五蘊：五個比喻"
-  },
-  {
-   "id": "ch17",
-   "label": "第十七章",
-   "title": "十八界深入：我的世界是怎麼組成的？",
-   "file": "content/ch17.html",
-   "part": "實修篇",
-   "short": "十八界：看見的零件"
-  },
-  {
-   "id": "ch18",
-   "label": "第十八章",
-   "title": "無記：佛陀刻意不回答的問題",
-   "file": "content/ch18.html",
-   "part": "解脫篇",
-   "short": "無記：佛陀不答"
-  },
-  {
-   "id": "ch19",
-   "label": "第十九章",
-   "title": "四沙門果：修行路上的四個里程碑",
-   "file": "content/ch19.html",
-   "part": "解脫篇",
-   "short": "四沙門果：修行里程碑"
-  },
-  {
-   "id": "ch20",
-   "label": "第二十章",
-   "title": "涅槃：火熄滅之後的清涼",
-   "file": "content/ch20.html",
-   "part": "解脫篇",
-   "short": "涅槃：火的熄滅"
-  },
-  {
-   "id": "ch21",
-   "label": "第二十一章",
-   "title": "心經、金剛經與原始佛法：一脈相承與後來的發展",
-   "file": "content/ch21.html",
-   "part": "延伸篇",
-   "short": "心經、金剛經對照"
-  },
-  {
-   "id": "ch22",
-   "label": "第二十二章",
-   "title": "佛法與現代心理學：出世法能不能療癒入世的傷？",
-   "file": "content/ch22.html",
-   "part": "延伸篇",
-   "short": "佛法與現代心理學"
-  },
-  {
-   "id": "ch23",
-   "label": "第二十三章",
-   "title": "情緒內耗急救箱：六種內耗，六個出口",
-   "file": "content/ch23.html",
-   "part": "延伸篇",
-   "short": "情緒內耗急救箱"
-  },
-  {
-   "id": "ch24",
-   "label": "第二十四章",
-   "title": "原始佛法看愛情與婚姻：不是斷情絕愛，而是不抓取",
-   "file": "content/ch24.html",
-   "part": "延伸篇",
-   "short": "愛情與婚姻"
-  },
-  {
-   "id": "ch25",
-   "label": "第二十五章",
-   "title": "理性修佛的世間應用：八大能力",
-   "file": "content/ch25.html",
-   "part": "延伸篇",
-   "short": "世間應用：八大能力"
-  },
-  {
-   "id": "ch26",
-   "label": "第二十六章",
-   "title": "四念住完整版：把心帶回自己的地盤",
-   "file": "content/ch26.html",
-   "part": "進階篇",
-   "short": "四念住完整版",
-   "from": [
-    "ch5",
-    "ch9",
-    "ch10",
-    "ch11"
-   ]
-  },
-  {
-   "id": "ch27",
-   "label": "第二十七章",
-   "title": "八大能力完整版：修行與過日子的兩條腿",
-   "file": "content/ch27.html",
-   "part": "進階篇",
-   "short": "八大能力完整版",
-   "from": [
-    "ch25"
-   ]
-  },
-  {
-   "id": "ch28",
-   "label": "第二十八章",
-   "title": "四聖諦完整版：每一個問題，都有四個動詞",
-   "file": "content/ch28.html",
-   "part": "進階篇",
-   "short": "四聖諦完整版",
-   "from": [
-    "ch1"
-   ]
-  },
-  {
-   "id": "ch29",
-   "label": "第二十九章",
-   "title": "十二因緣完整版：一條可以剪斷的鎖鏈",
-   "file": "content/ch29.html",
-   "part": "進階篇",
-   "short": "十二因緣完整版",
-   "from": [
-    "ch3"
-   ]
-  },
-  {
-   "id": "ch30",
-   "label": "第三十章",
-   "title": "八正道完整版：八個零件，一台會跑的車",
-   "file": "content/ch30.html",
-   "part": "進階篇",
-   "short": "八正道完整版",
-   "from": [
-    "ch5",
-    "ch12",
-    "ch13",
-    "ch14"
-   ]
-  },
-  {
-   "id": "ch31",
-   "label": "第三十一章",
-   "title": "安般念完整版：一口呼吸，走完整條路",
-   "file": "content/ch31.html",
-   "part": "進階篇",
-   "short": "安般念完整版",
-   "from": [
-    "ch6",
-    "ch9"
-   ]
-  },
-  {
-   "id": "ch32",
-   "label": "第三十二章",
-   "title": "三十七道品：把所有練習收進一張地圖",
-   "file": "content/ch32.html",
-   "part": "進階篇",
-   "short": "三十七道品",
-   "from": [
-    "ch15",
-    "end"
-   ]
-  },
-  {
-   "id": "ch33",
-   "label": "第三十三章",
-   "title": "用原始佛法讀心經：兩百多字裡的阿含經",
-   "file": "content/ch33.html",
-   "part": "進階篇",
-   "short": "讀心經",
-   "from": [
-    "ch21"
-   ]
-  },
-  {
-   "id": "ch34",
-   "label": "第三十四章",
-   "title": "用原始佛法讀金剛經：六句名句的阿含根源",
-   "file": "content/ch34.html",
-   "part": "進階篇",
-   "short": "讀金剛經",
-   "from": [
-    "ch21"
-   ]
-  },
-  {
-   "id": "ch35",
-   "label": "第三十五章",
-   "title": "正念冥想完整版：每個人都應該有自己的太極拳",
-   "file": "content/ch35.html",
-   "part": "進階篇",
-   "short": "正念冥想：自己的太極拳",
-   "from": [
-    "ch6",
-    "ch9",
-    "ch31"
-   ]
-  },
-  {
-   "id": "ch36",
-   "label": "第三十六章",
-   "title": "佛陀其實是怎樣的一個人？",
-   "file": "content/ch36.html",
-   "part": "進階篇",
-   "short": "佛陀是怎樣的人",
-   "from": [
-    "ch28",
-    "ch30"
-   ]
-  },
-  {
-   "id": "ch37",
-   "label": "第三十七章",
-   "title": "理性修佛：一個矽谷投資人，讓我重新看懂佛經",
-   "file": "content/ch37.html",
-   "part": "進階篇",
-   "short": "理性修佛的由來",
-   "from": [
-    "ch33",
-    "ch34",
-    "ch36"
-   ]
-  },
-  {
-   "id": "ch38",
-   "label": "第三十八章",
-   "title": "七覺支完整版：練對了，心會長出七樣東西",
-   "file": "content/ch38.html",
-   "part": "進階篇",
-   "short": "七覺支完整版",
-   "from": [
-    "ch11",
-    "ch26",
-    "ch31",
-    "ch32"
-   ]
-  },
-  {
-   "id": "ch39",
-   "label": "第三十九章",
-   "title": "五根五力完整版：信得太快和什麼都懷疑，都會卡住",
-   "file": "content/ch39.html",
-   "part": "進階篇",
-   "short": "五根五力完整版",
-   "from": [
-    "ch32",
-    "ch37"
-   ]
-  },
-  {
-   "id": "ch40",
-   "label": "第四十章",
-   "title": "現代人的念經：唱歌、散步、遛狗、寫日記，也能讓心安靜下來",
-   "file": "content/ch40.html",
-   "part": "進階篇",
-   "short": "現代人的念經",
-   "from": [
-    "ch6",
-    "ch23",
-    "ch35"
-   ]
-  },
-  {
-   "id": "ch41",
-   "label": "第四十一章",
-   "title": "反本能完整版：你的大腦，不是為了讓你快樂而設計的",
-   "file": "content/ch41.html",
-   "part": "進階篇",
-   "short": "反本能完整版",
-   "from": [
-    "ch3",
-    "ch22",
-    "ch29"
-   ]
-  },
-  {
-   "id": "ch42",
-   "label": "第四十二章",
-   "title": "偷不走的財富：簡約生活與內在成就",
-   "file": "content/ch42.html",
-   "part": "進階篇",
-   "short": "簡約生活與內在成就",
-   "from": [
-    "ch24",
-    "ch25",
-    "ch41"
-   ]
-  },
-  {
-   "id": "ch43",
-   "label": "第四十三章",
-   "title": "中道完整版：不是折衷，是剛剛好",
-   "file": "content/ch43.html",
-   "part": "進階篇",
-   "short": "中道完整版",
-   "from": [
-    "ch7",
-    "ch36",
-    "ch38",
-    "ch39"
-   ]
-  },
-  {
-   "id": "ch44",
-   "label": "第四十四章",
-   "title": "人生不如意十常八九：你的辛苦，可能來自一個錯誤的預設",
-   "file": "content/ch44.html",
-   "part": "進階篇",
-   "short": "錯誤的預設",
-   "from": [
-    "ch1",
-    "ch28",
-    "ch41",
-    "ch42"
-   ]
-  },
-  {
-   "id": "ch45",
-   "label": "第四十五章",
-   "title": "善有善報，為什麼時候未到？用系統思考讀懂業報",
-   "file": "content/ch45.html",
-   "part": "進階篇",
-   "short": "善報與時候未到",
-   "from": [
-    "ch7",
-    "ch25",
-    "ch41",
-    "ch44"
-   ]
-  },
-  {
-   "id": "ch46",
-   "label": "第四十六章",
-   "title": "老陳的念經：我為什麼不再念心經，改念自己寫的〈中道念住偈〉",
-   "file": "content/ch46.html",
-   "part": "進階篇",
-   "short": "中道念住偈",
-   "from": [
-    "ch40",
-    "ch26",
-    "ch43",
-    "ch35"
-   ]
-  }
- ]
+  "chapters": [
+    {
+      "id": "intro",
+      "label": "導論",
+      "title": "為什麼現代人需要原始佛法？——一部高精度的心理運作說明書",
+      "file": "content/intro.html",
+      "part": "入門篇",
+      "short": "為什麼學原始佛法"
+    },
+    {
+      "id": "ch1",
+      "label": "第一章",
+      "title": "人生的診斷書——四聖諦（問題分析與解決框架）",
+      "file": "content/ch1.html",
+      "part": "入門篇",
+      "short": "四聖諦：問題與解法"
+    },
+    {
+      "id": "ch2",
+      "label": "第二章",
+      "title": "拆解「我」是誰——五蘊與六入處（認識身心的硬體與介面）",
+      "file": "content/ch2.html",
+      "part": "入門篇",
+      "short": "五蘊與六入處"
+    },
+    {
+      "id": "ch3",
+      "label": "第三章",
+      "title": "宇宙與心理的底層演算法——緣起法（因果與系統思維）",
+      "file": "content/ch3.html",
+      "part": "入門篇",
+      "short": "緣起：因果流水線"
+    },
+    {
+      "id": "ch4",
+      "label": "第四章",
+      "title": "看清實相的兩把手術刀——三法印與「集、味、患、異、滅、離」",
+      "file": "content/ch4.html",
+      "part": "入門篇",
+      "short": "三法印與觀察法"
+    },
+    {
+      "id": "ch5",
+      "label": "第五章",
+      "title": "把佛法帶進日常——四念住與八正道（實踐與操作手冊）",
+      "file": "content/ch5.html",
+      "part": "入門篇",
+      "short": "四念住與八正道"
+    },
+    {
+      "id": "ch6",
+      "label": "第六章",
+      "title": "讓心安靜下來——止與禪定（止觀雙運的基礎訓練）",
+      "file": "content/ch6.html",
+      "part": "入門篇",
+      "short": "止與禪定"
+    },
+    {
+      "id": "ch7",
+      "label": "第七章",
+      "title": "業、輪迴與中道——佛陀如何看待人生的走向",
+      "file": "content/ch7.html",
+      "part": "入門篇",
+      "short": "業、輪迴與中道"
+    },
+    {
+      "id": "ch8",
+      "label": "第八章",
+      "title": "修行路上的障礙與輔助工具——五蓋、根律儀與慈悲喜捨",
+      "file": "content/ch8.html",
+      "part": "入門篇",
+      "short": "五蓋、根律儀、慈悲"
+    },
+    {
+      "id": "end",
+      "label": "結語",
+      "title": "從「被動反應的機器」走向「清醒自由的覺察者」",
+      "file": "content/end.html",
+      "part": "入門篇",
+      "short": "結語：整合地圖"
+    },
+    {
+      "id": "ch9",
+      "label": "第九章",
+      "title": "身念住：把心錨在身體上",
+      "file": "content/ch9.html",
+      "part": "實修篇",
+      "short": "身念住：從身體開始"
+    },
+    {
+      "id": "ch10",
+      "label": "第十章",
+      "title": "受念住：在第一支箭之後停下來",
+      "file": "content/ch10.html",
+      "part": "實修篇",
+      "short": "受念住：兩支箭"
+    },
+    {
+      "id": "ch11",
+      "label": "第十一章",
+      "title": "心念住與法念住：看天氣，也看氣象規律",
+      "file": "content/ch11.html",
+      "part": "實修篇",
+      "short": "心念住與法念住"
+    },
+    {
+      "id": "ch12",
+      "label": "第十二章",
+      "title": "正見與正思惟：先校準導航，再出發",
+      "file": "content/ch12.html",
+      "part": "實修篇",
+      "short": "正見與正思惟"
+    },
+    {
+      "id": "ch13",
+      "label": "第十三章",
+      "title": "正語、正業、正命：不製造痛苦的生活底線",
+      "file": "content/ch13.html",
+      "part": "實修篇",
+      "short": "正語、正業、正命"
+    },
+    {
+      "id": "ch14",
+      "label": "第十四章",
+      "title": "正精進、正念、正定：讓整條路持續運轉",
+      "file": "content/ch14.html",
+      "part": "實修篇",
+      "short": "精進、正念、正定"
+    },
+    {
+      "id": "ch15",
+      "label": "第十五章",
+      "title": "三學：戒定慧的整體地圖",
+      "file": "content/ch15.html",
+      "part": "實修篇",
+      "short": "戒定慧三學"
+    },
+    {
+      "id": "ch16",
+      "label": "第十六章",
+      "title": "五蘊深入：泡沫、水泡、陽焰、芭蕉、幻術",
+      "file": "content/ch16.html",
+      "part": "實修篇",
+      "short": "五蘊：五個比喻"
+    },
+    {
+      "id": "ch17",
+      "label": "第十七章",
+      "title": "十八界深入：我的世界是怎麼組成的？",
+      "file": "content/ch17.html",
+      "part": "實修篇",
+      "short": "十八界：看見的零件"
+    },
+    {
+      "id": "ch18",
+      "label": "第十八章",
+      "title": "無記：佛陀刻意不回答的問題",
+      "file": "content/ch18.html",
+      "part": "解脫篇",
+      "short": "無記：佛陀不答"
+    },
+    {
+      "id": "ch19",
+      "label": "第十九章",
+      "title": "四沙門果：修行路上的四個里程碑",
+      "file": "content/ch19.html",
+      "part": "解脫篇",
+      "short": "四沙門果：修行里程碑"
+    },
+    {
+      "id": "ch20",
+      "label": "第二十章",
+      "title": "涅槃：火熄滅之後的清涼",
+      "file": "content/ch20.html",
+      "part": "解脫篇",
+      "short": "涅槃：火的熄滅"
+    },
+    {
+      "id": "ch21",
+      "label": "第二十一章",
+      "title": "心經、金剛經與原始佛法：一脈相承與後來的發展",
+      "file": "content/ch21.html",
+      "part": "延伸篇",
+      "short": "心經、金剛經對照"
+    },
+    {
+      "id": "ch22",
+      "label": "第二十二章",
+      "title": "佛法與現代心理學：出世法能不能療癒入世的傷？",
+      "file": "content/ch22.html",
+      "part": "延伸篇",
+      "short": "佛法與現代心理學"
+    },
+    {
+      "id": "ch23",
+      "label": "第二十三章",
+      "title": "情緒內耗急救箱：六種內耗，六個出口",
+      "file": "content/ch23.html",
+      "part": "延伸篇",
+      "short": "情緒內耗急救箱"
+    },
+    {
+      "id": "ch24",
+      "label": "第二十四章",
+      "title": "原始佛法看愛情與婚姻：不是斷情絕愛，而是不抓取",
+      "file": "content/ch24.html",
+      "part": "延伸篇",
+      "short": "愛情與婚姻"
+    },
+    {
+      "id": "ch25",
+      "label": "第二十五章",
+      "title": "理性修佛的世間應用：八大能力",
+      "file": "content/ch25.html",
+      "part": "延伸篇",
+      "short": "世間應用：八大能力"
+    },
+    {
+      "id": "ch26",
+      "label": "第二十六章",
+      "title": "四念住完整版：把心帶回自己的地盤",
+      "file": "content/ch26.html",
+      "part": "進階篇",
+      "short": "四念住完整版",
+      "from": [
+        "ch5",
+        "ch9",
+        "ch10",
+        "ch11"
+      ]
+    },
+    {
+      "id": "ch27",
+      "label": "第二十七章",
+      "title": "八大能力完整版：修行與過日子的兩條腿",
+      "file": "content/ch27.html",
+      "part": "進階篇",
+      "short": "八大能力完整版",
+      "from": [
+        "ch25"
+      ]
+    },
+    {
+      "id": "ch28",
+      "label": "第二十八章",
+      "title": "四聖諦完整版：每一個問題，都有四個動詞",
+      "file": "content/ch28.html",
+      "part": "進階篇",
+      "short": "四聖諦完整版",
+      "from": [
+        "ch1"
+      ]
+    },
+    {
+      "id": "ch29",
+      "label": "第二十九章",
+      "title": "十二因緣完整版：一條可以剪斷的鎖鏈",
+      "file": "content/ch29.html",
+      "part": "進階篇",
+      "short": "十二因緣完整版",
+      "from": [
+        "ch3"
+      ]
+    },
+    {
+      "id": "ch30",
+      "label": "第三十章",
+      "title": "八正道完整版：八個零件，一台會跑的車",
+      "file": "content/ch30.html",
+      "part": "進階篇",
+      "short": "八正道完整版",
+      "from": [
+        "ch5",
+        "ch12",
+        "ch13",
+        "ch14"
+      ]
+    },
+    {
+      "id": "ch31",
+      "label": "第三十一章",
+      "title": "安般念完整版：一口呼吸，走完整條路",
+      "file": "content/ch31.html",
+      "part": "進階篇",
+      "short": "安般念完整版",
+      "from": [
+        "ch6",
+        "ch9"
+      ]
+    },
+    {
+      "id": "ch32",
+      "label": "第三十二章",
+      "title": "三十七道品：把所有練習收進一張地圖",
+      "file": "content/ch32.html",
+      "part": "進階篇",
+      "short": "三十七道品",
+      "from": [
+        "ch15",
+        "end"
+      ]
+    },
+    {
+      "id": "ch33",
+      "label": "第三十三章",
+      "title": "用原始佛法讀心經：兩百多字裡的阿含經",
+      "file": "content/ch33.html",
+      "part": "進階篇",
+      "short": "讀心經",
+      "from": [
+        "ch21"
+      ]
+    },
+    {
+      "id": "ch34",
+      "label": "第三十四章",
+      "title": "用原始佛法讀金剛經：六句名句的阿含根源",
+      "file": "content/ch34.html",
+      "part": "進階篇",
+      "short": "讀金剛經",
+      "from": [
+        "ch21"
+      ]
+    },
+    {
+      "id": "ch35",
+      "label": "第三十五章",
+      "title": "正念冥想完整版：每個人都應該有自己的太極拳",
+      "file": "content/ch35.html",
+      "part": "進階篇",
+      "short": "正念冥想：自己的太極拳",
+      "from": [
+        "ch6",
+        "ch9",
+        "ch31"
+      ]
+    },
+    {
+      "id": "ch36",
+      "label": "第三十六章",
+      "title": "佛陀其實是怎樣的一個人？",
+      "file": "content/ch36.html",
+      "part": "進階篇",
+      "short": "佛陀是怎樣的人",
+      "from": [
+        "ch28",
+        "ch30"
+      ]
+    },
+    {
+      "id": "ch37",
+      "label": "第三十七章",
+      "title": "理性修佛：一個矽谷投資人，讓我重新看懂佛經",
+      "file": "content/ch37.html",
+      "part": "進階篇",
+      "short": "理性修佛的由來",
+      "from": [
+        "ch33",
+        "ch34",
+        "ch36"
+      ]
+    },
+    {
+      "id": "ch38",
+      "label": "第三十八章",
+      "title": "七覺支完整版：練對了，心會長出七樣東西",
+      "file": "content/ch38.html",
+      "part": "進階篇",
+      "short": "七覺支完整版",
+      "from": [
+        "ch11",
+        "ch26",
+        "ch31",
+        "ch32"
+      ]
+    },
+    {
+      "id": "ch39",
+      "label": "第三十九章",
+      "title": "五根五力完整版：信得太快和什麼都懷疑，都會卡住",
+      "file": "content/ch39.html",
+      "part": "進階篇",
+      "short": "五根五力完整版",
+      "from": [
+        "ch32",
+        "ch37"
+      ]
+    },
+    {
+      "id": "ch40",
+      "label": "第四十章",
+      "title": "現代人的念經：唱歌、散步、遛狗、寫日記，也能讓心安靜下來",
+      "file": "content/ch40.html",
+      "part": "進階篇",
+      "short": "現代人的念經",
+      "from": [
+        "ch6",
+        "ch23",
+        "ch35"
+      ]
+    },
+    {
+      "id": "ch41",
+      "label": "第四十一章",
+      "title": "反本能完整版：你的大腦，不是為了讓你快樂而設計的",
+      "file": "content/ch41.html",
+      "part": "進階篇",
+      "short": "反本能完整版",
+      "from": [
+        "ch3",
+        "ch22",
+        "ch29"
+      ]
+    },
+    {
+      "id": "ch42",
+      "label": "第四十二章",
+      "title": "偷不走的財富：簡約生活與內在成就",
+      "file": "content/ch42.html",
+      "part": "進階篇",
+      "short": "簡約生活與內在成就",
+      "from": [
+        "ch24",
+        "ch25",
+        "ch41"
+      ]
+    },
+    {
+      "id": "ch43",
+      "label": "第四十三章",
+      "title": "中道完整版：不是折衷，是剛剛好",
+      "file": "content/ch43.html",
+      "part": "進階篇",
+      "short": "中道完整版",
+      "from": [
+        "ch7",
+        "ch36",
+        "ch38",
+        "ch39"
+      ]
+    },
+    {
+      "id": "ch44",
+      "label": "第四十四章",
+      "title": "人生不如意十常八九：你的辛苦，可能來自一個錯誤的預設",
+      "file": "content/ch44.html",
+      "part": "進階篇",
+      "short": "錯誤的預設",
+      "from": [
+        "ch1",
+        "ch28",
+        "ch41",
+        "ch42"
+      ]
+    },
+    {
+      "id": "ch45",
+      "label": "第四十五章",
+      "title": "善有善報，為什麼時候未到？用系統思考讀懂業報",
+      "file": "content/ch45.html",
+      "part": "進階篇",
+      "short": "善報與時候未到",
+      "from": [
+        "ch7",
+        "ch25",
+        "ch41",
+        "ch44"
+      ]
+    },
+    {
+      "id": "ch46",
+      "label": "第四十六章",
+      "title": "老陳的念經：我為什麼不再念心經，改念自己寫的〈中道念住偈〉",
+      "file": "content/ch46.html",
+      "part": "進階篇",
+      "short": "中道念住偈",
+      "from": [
+        "ch40",
+        "ch26",
+        "ch43",
+        "ch35"
+      ]
+    },
+    {
+      "id": "ch47",
+      "label": "第四十七章",
+      "title": "佛陀的一生，十二個畫面（每個畫面都標明出處）",
+      "file": "content/ch47.html",
+      "part": "進階篇",
+      "short": "佛陀一生十二畫面",
+      "from": [
+        "ch36",
+        "ch28"
+      ]
+    },
+    {
+      "id": "ch48",
+      "label": "第四十八章",
+      "title": "原始佛教的故事集（二十七個小故事，每個標明出處）",
+      "file": "content/ch48.html",
+      "part": "進階篇",
+      "short": "原始佛教故事集",
+      "from": [
+        "ch47",
+        "ch36"
+      ]
+    }
+  ]
 }

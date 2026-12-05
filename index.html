@@ -340,6 +340,18 @@ mark.hit{background:var(--gold);color:#1a1205;font-weight:700;border-radius:4px;
 .deep-b{display:block;text-decoration:none;color:var(--ink);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-top:8px}
 .deep-b span{display:block;font-size:13px;color:var(--gold);letter-spacing:.08em}
 .deep-b b{font-family:var(--display);font-weight:600;line-height:1.5}
+.tpc{margin-top:16px}
+.story-idx{columns:2;column-gap:18px;padding-left:1.6em;margin:10px 0 18px;font-size:15.5px;line-height:1.9}
+.story-idx a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(242,196,109,.4)}
+.chapter h3.grp{color:var(--gold);font-size:15px;letter-spacing:.12em;margin:34px 0 -4px}
+.tpc-n{margin:0 0 8px;font-size:15px;color:var(--muted)}
+.tpc-n a{color:var(--gold);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(242,196,109,.5)}
+.tpc-chips{display:flex;flex-wrap:wrap;gap:8px}
+.tpc-chips a{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:14.5px;line-height:1.4}
+.tpc-chips a small{font-size:12px;color:var(--gold);letter-spacing:.08em}
+.tpc-chips a:hover{border-color:var(--gold)}
+.topics .tp-over{margin:18px 0 6px}
+.topics .tp-list{margin-bottom:8px}
 .story.def{border-color:rgba(207,216,227,.45);background:linear-gradient(160deg,rgba(207,216,227,.08),rgba(17,36,61,.6))}
 .story.def .story-tag{background:#cfd8e3;color:#0c1a2e}
 .story.def .story-t{color:#e7edf3}
@@ -511,12 +523,12 @@ blockquote.gatha{font-family:var(--display);font-size:clamp(22px,6vw,28px);line-
   function cnNum(s) { var d = '一二三四五六七八九'; if (s === '十') return 10; var i = s.indexOf('十'); if (i < 0) return d.indexOf(s) + 1; return (i === 0 ? 1 : d.indexOf(s[0]) + 1) * 10 + (s[i + 1] ? d.indexOf(s[i + 1]) + 1 : 0); }
   var LOTUS_BIG = '<svg class="cover-lotus" viewBox="0 0 64 40" aria-hidden="true"><g fill="rgba(242,196,109,.25)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M32 34C22 28 12 26 4 23c3 8 15 12 28 11z"/><path d="M32 34c10-6 20-8 28-11-3 8-15 12-28 11z"/><path d="M32 34C24 26 21 16 22 9c7 4 11 14 10 25z"/><path d="M32 34c8-8 11-18 10-25-7 4-11 14-10 25z"/><path d="M32 34c-4-10-4-22 0-31 4 9 4 21 0 31z"/></g></svg>';
   var main = $('#main'), toc = $('#toc'), scrim = $('#scrim'), tocbtn = $('#tocbtn');
-  var chapters = [], secs = [], ids = [], curCh = null, heads = [], lastHead = null, glossary = [], drills = {}, diagrams = {};
+  var chapters = [], secs = [], ids = [], curCh = null, heads = [], lastHead = null, glossary = [], drills = {}, diagrams = {}, topics = [];
   var CN = '一二三四五六七八九十';
   // 經文出處只顯示經號文字，不連到外部網站
 
   // ===== 版本自動更新：每次打開／切回頁面都檢查 version.json，有新版就自動重新載入 =====
-  var APP_VER = '20261128-2247';
+  var APP_VER = '20261205-2300';
   // ---------- 訪客統計（GoatCounter：不用 cookie、不需同意視窗）----------
   var GC_CODE = 'oldchen';
   (function () {
@@ -552,9 +564,9 @@ blockquote.gatha{font-family:var(--display);font-size:clamp(22px,6vw,28px);line-
   function getJSON(u) { return fetch(bust(u), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
   function getText(u) { return fetch(bust(u), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(u); return r.text(); }); }
 
-  Promise.all([getJSON('content/chapters.json'), getJSON('content/glossary.json'), getJSON('content/drills.json'), getJSON('content/diagrams.json'), getJSON('content/qa.json').catch(function () { return { qa: [] }; }), getJSON('content/books.json').catch(function () { return { books: [] }; })])
+  Promise.all([getJSON('content/chapters.json'), getJSON('content/glossary.json'), getJSON('content/drills.json'), getJSON('content/diagrams.json'), getJSON('content/qa.json').catch(function () { return { qa: [] }; }), getJSON('content/books.json').catch(function () { return { books: [] }; }), getJSON('content/topics.json').catch(function () { return { topics: [] }; })])
     .then(function (r) {
-      chapters = r[0].chapters; glossary = r[1].terms; drills = r[2]; diagrams = r[3].diagrams; qaList = r[4].qa || []; books = r[5].books || []; gcats = r[1]['分類'] || [];
+      chapters = r[0].chapters; glossary = r[1].terms; drills = r[2]; diagrams = r[3].diagrams; qaList = r[4].qa || []; books = r[5].books || []; gcats = r[1]['分類'] || []; topics = r[6].topics || [];
       return Promise.all(chapters.map(function (c) { return getText(c.file); }));
     })
     .then(build)
@@ -572,7 +584,7 @@ blockquote.gatha{font-family:var(--display);font-size:clamp(22px,6vw,28px);line-
       if (h1) { h1.id = c.id; h1.innerHTML = '<span class="ch-label">' + c.label + '</span><br>' + c.title; }
       var sub = '';
       $$('h2', sec).forEach(function (h, j) { h.id = c.id + '-' + (j + 1); sub += '<li><a href="#' + h.id + '">' + h.textContent + '</a></li>'; });
-      sec.insertAdjacentHTML('beforeend', '<div class="done"><svg viewBox="0 0 84 60" aria-hidden="true"><path class="pt p2" d="M42 56 C20 50 10 34 14 22 C28 26 38 40 42 56 Z" fill="#e8a8b8"/><path class="pt p2" d="M42 56 C64 50 74 34 70 22 C56 26 46 40 42 56 Z" fill="#e8a8b8"/><path class="pt p3" d="M42 56 C30 42 32 18 42 4 C52 18 54 42 42 56 Z" fill="#f6c6d2"/><path class="pt" d="M8 56 Q42 46 76 56" stroke="#9cd68c" stroke-width="3" fill="none"/></svg><span>這一章讀完了</span></div>' + deepBox(c.id) + readingBox(c.id) + shareBox(c) + printBox(c.id) + feedbackBox(c.label + (c.short && c.short !== c.label ? ' ' + c.short : '')) + chapnav(i));
+      sec.insertAdjacentHTML('beforeend', '<div class="done"><svg viewBox="0 0 84 60" aria-hidden="true"><path class="pt p2" d="M42 56 C20 50 10 34 14 22 C28 26 38 40 42 56 Z" fill="#e8a8b8"/><path class="pt p2" d="M42 56 C64 50 74 34 70 22 C56 26 46 40 42 56 Z" fill="#e8a8b8"/><path class="pt p3" d="M42 56 C30 42 32 18 42 4 C52 18 54 42 42 56 Z" fill="#f6c6d2"/><path class="pt" d="M8 56 Q42 46 76 56" stroke="#9cd68c" stroke-width="3" fill="none"/></svg><span>這一章讀完了</span></div>' + deepBox(c.id) + topicBox(c.id) + readingBox(c.id) + shareBox(c) + printBox(c.id) + feedbackBox(c.label + (c.short && c.short !== c.label ? ' ' + c.short : '')) + chapnav(i));
       main.appendChild(sec);
       if (c.part && (i === 0 || chapters[i - 1].part !== c.part)) {
         tocHtml += '<li class="toc-part">' + c.part + '</li>';
@@ -584,7 +596,7 @@ blockquote.gatha{font-family:var(--display);font-size:clamp(22px,6vw,28px);line-
     home.className = 'chapter home'; home.setAttribute('data-ch', 'home'); home.hidden = true;
     var hh = '<div class="cover">' + LOTUS_BIG + '<h1 id="home">老陳的原始佛學指南<span class="cover-sub2">理性修佛篇</span></h1><p class="cover-sub">以原始佛學為起點，用現代科學檢驗，在生活中驗證</p>' +
       '<div class="core"><p class="core-h">整個原始佛法，最精簡可以濃縮成三個字：<a href="#ch43">中道</a>、<a href="#ch26">念</a>。</p><p>念，是隨時知道自己現在在哪裡；中道，是知道要往哪裡調回那個剛剛好。這份指南裡的其他內容，四聖諦、八正道、七覺支⋯⋯都是從這三個字延伸出來的方法。</p></div>' +
-      '<div class="cover-act"><a class="btn pri" href="#' + chapters[0].id + '">從導論開始讀</a><span id="resume"></span><a class="btn" href="#dict">名詞辭典與入門問答</a></div><p class="offline-tip">想沒網路時也能讀？用手機瀏覽器的「分享」→「加入主畫面」，看過的章節就會存在手機裡。也可以<a href="pdf/book.pdf" target="_blank" rel="noopener">下載全書 PDF</a>。</p></div>';
+      '<div class="cover-act"><a class="btn pri" href="#' + chapters[0].id + '">從導論開始讀</a><span id="resume"></span><a class="btn" href="#topics">按主題找章節</a><a class="btn" href="#dict">名詞辭典與入門問答</a></div><p class="offline-tip">想沒網路時也能讀？用手機瀏覽器的「分享」→「加入主畫面」，看過的章節就會存在手機裡。也可以<a href="pdf/book.pdf" target="_blank" rel="noopener">下載全書 PDF</a>。</p></div>';
     var parts = [];
     chapters.forEach(function (c) { if (parts.indexOf(c.part) < 0) parts.push(c.part); });
     var DESC = { '入門篇': '一張完整的原始佛法地圖：從四聖諦到五蓋，打好地基。', '實修篇': '把四念住、八正道、五蘊、十八界拆開來一步步練。', '解脫篇': '這條路通向哪裡？佛陀不回答的問題、修行的里程碑與涅槃。', '延伸篇': '對照後期經典與現代心理學，再把原始佛法用在情緒內耗、愛情與婚姻上。', '進階篇': '給想深入的人：重量級主題的完整長文，有故事、經典、案例和練習。' };
@@ -599,23 +611,27 @@ blockquote.gatha{font-family:var(--display);font-size:clamp(22px,6vw,28px);line-
     main.insertBefore(home, main.firstChild);
     var partsHtml = '<a class="part-btn home-btn" href="#home" data-p="home">首頁</a>';
     parts.forEach(function (pt) { partsHtml += '<button type="button" class="part-btn" data-p="' + pt + '">' + pt + '</button>'; });
+    if (topics.length) partsHtml += '<a class="part-btn dict-btn" href="#topics" data-p="topics">主題</a>';
     partsHtml += '<a class="part-btn dict-btn" href="#dict" data-p="dict">辭典</a>';
     $('#parts').innerHTML = partsHtml;
     $('#parts').addEventListener('click', function (e) { var b = e.target.closest('button.part-btn'); if (b) showPart(b.getAttribute('data-p')); });
     main.insertAdjacentHTML('beforeend', '<footer>老陳的原始佛學指南：理性修佛篇 · 左右滑動可切換章節 · 圖解可直接點選跳轉<br><span class="lic">本站內容採 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" target="_blank" rel="noopener">CC BY 4.0</a> 授權，歡迎自由連結、轉載、分享，請註明出處「老陳的原始佛學指南」。法布施，不收費。</span></footer>');
     tabsHtml += '<a class="tab dtab" href="#dict-1" data-ch="dict-1" data-part="辭典"><small>一</small><b>名詞辭典</b></a><a class="tab dtab" href="#dict-2" data-ch="dict-2" data-part="辭典"><small>二</small><b>入門問答</b></a><a class="tab dtab" href="#dict-3" data-ch="dict-3" data-part="辭典"><small>三</small><b>推薦閱讀</b></a>';
+    topics.forEach(function (t, i) { tabsHtml += '<a class="tab ttab" href="#topics-' + (i + 1) + '" data-ch="topics-' + (i + 1) + '" data-part="主題"><small>' + (i + 1) + '</small><b>' + t.title.split('（')[0].split('：')[0] + '</b></a>'; });
     $('#tabs').innerHTML = tabsHtml; $('#toclist').innerHTML = tocHtml;
     secs = $$('.chapter'); ids = secs.map(function (s) { return s.getAttribute('data-ch'); });
     $$('.dgm').forEach(renderDiagram);
+    var tsec = topics.length ? buildTopics() : null; if (tsec) main.insertBefore(tsec, main.querySelector('footer'));
     var dict = buildDict(); main.insertBefore(dict, main.querySelector('footer'));
+    if (tsec) { tocHtml += '<li class="toc-part">主題</li><li><a class="tc" href="#topics"><span>主題</span>按主題找章節</a><ol>' + topics.map(function (t, i) { return '<li><a href="#topics-' + (i + 1) + '">' + (i + 1) + '、' + esc(t.title) + '</a></li>'; }).join('') + '</ol></li>'; }
     tocHtml += '<li class="toc-part">工具</li><li><a class="tc" href="#dict"><span>辭典</span>名詞辭典與入門問答</a><ol><li><a href="#dict-1">一、名詞辭典</a></li><li><a href="#dict-2">二、入門問答</a></li><li><a href="#dict-3">三、推薦閱讀</a></li></ol></li>';
     $('#toclist').innerHTML = tocHtml;
     secs = $$('.chapter'); ids = secs.map(function (s) { return s.getAttribute('data-ch'); });
-    secs.forEach(function (s) { if (s !== dict) { labelize(s); suttaLinks(s); xrefs(s); terms(s); keywords(s); } });
+    secs.forEach(function (s) { if (s !== dict && s !== tsec) { labelize(s); suttaLinks(s); xrefs(s); terms(s); keywords(s); } });
     fillDict(dict);
     $$('.drill').forEach(renderDrill);
     route();
-    if (/printall/.test(location.search)) { secs.forEach(function (x) { x.hidden = x.classList.contains('home') || x.getAttribute('data-ch') === 'dict'; }); }
+    if (/printall/.test(location.search)) { secs.forEach(function (x) { x.hidden = x.classList.contains('home') || x.getAttribute('data-ch') === 'dict' || x.getAttribute('data-ch') === 'topics'; }); }
   }
 
   function chapnav(i) {
@@ -736,6 +752,38 @@ blockquote.gatha{font-family:var(--display);font-size:clamp(22px,6vw,28px);line-
     return '<div class="deep"><div class="deep-t">想再深入？</div>' + list.map(function (c) {
       return '<a class="deep-b" href="#' + c.id + '"><span>' + c.part + '・' + c.label + '</span><b>' + esc(c.title) + '</b></a>';
     }).join('') + '</div>';
+  }
+  // ---------- 主題：把同一件事的章節收在一起（不改章節編號）----------
+  function buildTopics() {
+    var sec = document.createElement('section');
+    sec.className = 'chapter topics'; sec.setAttribute('data-ch', 'topics'); sec.hidden = true;
+    var h = '<h1 id="topics"><span class="ch-label">主題</span><br>按主題找章節</h1><p class="part-intro">同一件事，常常散在不同的篇裡：入門篇講簡介，實修篇講練法，進階篇有完整版。這一頁把相關的章節收在一起，每個主題都排好建議閱讀順序，你可以從有興趣的主題開始讀。</p>';
+    h += '<div class="home-grid tp-over">' + topics.map(function (t, i) {
+      return '<a class="home-card" href="#topics-' + (i + 1) + '"><span>主題 ' + (i + 1) + '</span><b>' + esc(t.title) + '</b><i>' + t.chapters.length + ' 章</i></a>';
+    }).join('') + '</div>';
+    topics.forEach(function (t, i) {
+      h += '<h2 id="topics-' + (i + 1) + '">' + (i + 1) + '、' + esc(t.title) + '</h2><p class="home-desc">' + esc(t.lead) + '</p><div class="home-grid tp-list">';
+      t.chapters.forEach(function (cid) {
+        var c = chapterOf(cid); if (!c) return;
+        h += '<a class="home-card" href="#' + c.id + '"><span>' + c.part + '・' + c.label + '</span><b>' + esc(c.short || c.title) + '</b><i>' + esc(c.title) + '</i></a>';
+      });
+      h += '</div>';
+      if (t.items) h += '<p class="home-desc">這個主題裡的每個故事，點一下就能直接讀：</p><ol class="story-idx">' + t.items.map(function (it) { return '<li><a href="#' + it.id + '">' + esc(it.title) + '</a></li>'; }).join('') + '</ol>';
+    });
+    sec.innerHTML = h;
+    return sec;
+  }
+  function topicBox(cid) {
+    var out = '';
+    topics.forEach(function (t, i) {
+      if (t.chapters.indexOf(cid) < 0) return;
+      var others = t.chapters.filter(function (x) { return x !== cid; }).map(chapterOf).filter(Boolean);
+      if (!others.length) return;
+      out += '<div class="deep tpc"><div class="deep-t">同一個主題，還有這些章節</div><p class="tpc-n">主題 ' + (i + 1) + '：<a href="#topics-' + (i + 1) + '">' + esc(t.title) + '</a></p><div class="tpc-chips">' + others.map(function (c) {
+        return '<a href="#' + c.id + '"><small>' + c.label + '</small>' + esc(c.short || c.title) + '</a>';
+      }).join('') + '</div></div>';
+    });
+    return out;
   }
   function shareBox(c) {
     var name = c.label + '・' + (c.short || c.title);
@@ -1082,15 +1130,15 @@ blockquote.gatha{font-family:var(--display);font-size:clamp(22px,6vw,28px);line-
     var sec = secs[ids.indexOf(ch)];
     secs.forEach(function (s) { s.hidden = (s !== sec); });
     var cpart = chapterOf(ch) ? chapterOf(ch).part : chapters[0].part;
-    showPart(ch === 'dict' ? '辭典' : cpart, (ch === 'home' || ch === 'dict') ? ch : null);
+    showPart(ch === 'dict' ? '辭典' : (ch === 'topics' ? '主題' : cpart), (ch === 'home' || ch === 'dict' || ch === 'topics') ? ch : null);
     $$('.tab').forEach(function (a) {
       var on = a.getAttribute('data-ch') === ch; a.classList.toggle('on', on);
     });
     centerTab();
     heads = $$(':scope > h1, :scope > h2', sec); curCh = ch; lastHead = null;
-    var tc = chapterOf(ch); document.title = tc ? tc.label + '・' + (tc.short || tc.title) + '｜老陳的原始佛學指南' : (ch === 'dict' ? '名詞辭典與入門問答｜老陳的原始佛學指南' : '老陳的原始佛學指南：理性修佛篇');
+    var tc = chapterOf(ch); document.title = tc ? tc.label + '・' + (tc.short || tc.title) + '｜老陳的原始佛學指南' : (ch === 'dict' ? '名詞辭典與入門問答｜老陳的原始佛學指南' : (ch === 'topics' ? '按主題找章節｜老陳的原始佛學指南' : '老陳的原始佛學指南：理性修佛篇'));
     track('/' + ch, document.title);
-    var cc = chapterOf(ch); $('#where').textContent = cc ? cc.label : (ch === 'dict' ? '辭典' : '');
+    var cc = chapterOf(ch); $('#where').textContent = cc ? cc.label : (ch === 'dict' ? '辭典' : (ch === 'topics' ? '主題' : ''));
     if (cc) { try { localStorage.setItem('lastCh', ch); } catch (e) {} }
     if (ch === 'home') {
       var last = null; try { last = localStorage.getItem('lastCh'); } catch (e) {}
@@ -1125,6 +1173,7 @@ blockquote.gatha{font-family:var(--display);font-size:clamp(22px,6vw,28px);line-
     var tb = document.querySelector('.topbar'), lim = (tb ? tb.getBoundingClientRect().bottom : 110) + 40;
     for (var i = 0; i < heads.length; i++) { if (heads[i].getBoundingClientRect().top < lim) cur = heads[i]; else break; }
     if (curCh === 'dict') { var did = cur && /^dict-\d/.test(cur.id) ? cur.id : 'dict-1'; $$('.dtab').forEach(function (d) { d.classList.toggle('on', d.getAttribute('data-ch') === did); }); }
+    if (curCh === 'topics') { var tid = cur && /^topics-\d/.test(cur.id) ? cur.id : 'topics-1'; $$('.ttab').forEach(function (d) { d.classList.toggle('on', d.getAttribute('data-ch') === tid); }); }
     if (cur !== lastHead) {
       $$('#toc a.here').forEach(function (a) { a.classList.remove('here'); });
       if (cur) { var a = $('#toc a[href="#' + cur.id + '"]'); if (a) a.classList.add('here'); }
@@ -1152,9 +1201,9 @@ blockquote.gatha{font-family:var(--display);font-size:clamp(22px,6vw,28px);line-
     if (sx === null || lb.classList.contains('open') || sheet.classList.contains('open')) return;
     var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
     if (Math.abs(dx) > 90 && Math.abs(dy) < 50 && Date.now() - st < 700) {
-      if (curCh === 'dict') return;
+      if (curCh === 'dict' || curCh === 'topics') return;
       var i = ids.indexOf(curCh) + (dx < 0 ? 1 : -1);
-      if (i >= 0 && i < ids.length && ids[i] !== 'dict') location.hash = ids[i];
+      if (i >= 0 && i < ids.length && ids[i] !== 'dict' && ids[i] !== 'topics') location.hash = ids[i];
     }
   }, { passive: true });
 
