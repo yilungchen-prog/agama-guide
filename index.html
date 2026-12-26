@@ -529,7 +529,7 @@ blockquote.gatha{font-family:var(--display);font-size:clamp(22px,6vw,28px);line-
   // 經文出處只顯示經號文字，不連到外部網站
 
   // ===== 版本自動更新：每次打開／切回頁面都檢查 version.json，有新版就自動重新載入 =====
-  var APP_VER = '20261221-0710';
+  var APP_VER = '20261226-1805';
   // ---------- 訪客統計（GoatCounter：不用 cookie、不需同意視窗）----------
   var GC_CODE = 'oldchen';
   (function () {
@@ -600,7 +600,7 @@ blockquote.gatha{font-family:var(--display);font-size:clamp(22px,6vw,28px);line-
       '<div class="cover-act"><a class="btn pri" href="#' + chapters[0].id + '">從導論開始讀</a><span id="resume"></span><a class="btn" href="#topics">按主題找章節</a><a class="btn" href="#dict">名詞辭典與入門問答</a></div><p class="offline-tip">想沒網路時也能讀？用手機瀏覽器的「分享」→「加入主畫面」，看過的章節就會存在手機裡。也可以<a href="pdf/book.pdf" target="_blank" rel="noopener">下載全書 PDF</a>。</p></div>';
     var parts = [];
     chapters.forEach(function (c) { if (parts.indexOf(c.part) < 0) parts.push(c.part); });
-    var DESC = { '入門篇': '一張完整的原始佛法地圖：從四聖諦到五蓋，打好地基。', '實修篇': '把四念住、八正道、五蘊、十八界拆開來一步步練。', '解脫篇': '這條路通向哪裡？佛陀不回答的問題、修行的里程碑與涅槃。', '延伸篇': '對照後期經典與現代心理學，再把原始佛法用在情緒內耗、愛情與婚姻上。', '進階篇': '給想深入的人：重量級主題的完整長文，有故事、經典、案例和練習。' };
+    var DESC = { '入門篇': '一張完整的原始佛法地圖：從四聖諦到五蓋，打好地基。', '實修篇': '把四念住、八正道、五蘊、十八界拆開來一步步練。', '解脫篇': '這條路通向哪裡？佛陀不回答的問題、修行的里程碑與涅槃。', '延伸篇': '對照後期經典與現代心理學，再把原始佛法用在情緒內耗、愛情與婚姻上。', '進階篇': '給想深入的人：重量級主題的完整長文，有故事、經典、案例和練習。', '故事篇': '不是佛教的故事，說的卻是同一件事。每篇最後，看看佛陀是怎麼說的。' };
     parts.forEach(function (pt) {
       hh += '<div class="home-part"><h2>' + pt + '</h2>' + (DESC[pt] ? '<p class="home-desc">' + DESC[pt] + '</p>' : '') + '<div class="home-grid">';
       chapters.filter(function (c) { return c.part === pt; }).forEach(function (c) {

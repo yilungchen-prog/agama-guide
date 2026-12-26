@@ -493,6 +493,126 @@
         "ch36",
         "ch28"
       ]
+    },
+    {
+      "id": "st1",
+      "label": "故事一",
+      "title": "會算數學的馬：十三位專家都相信了",
+      "file": "content/st1.html",
+      "part": "故事篇",
+      "short": "會算數學的馬"
+    },
+    {
+      "id": "st2",
+      "label": "故事二",
+      "title": "一千零一次的經驗：永遠都對的人",
+      "file": "content/st2.html",
+      "part": "故事篇",
+      "short": "一千零一次的經驗"
+    },
+    {
+      "id": "st3",
+      "label": "故事三",
+      "title": "它還是在動：伽利略和他的望遠鏡",
+      "file": "content/st3.html",
+      "part": "故事篇",
+      "short": "它還是在動"
+    },
+    {
+      "id": "st4",
+      "label": "故事四",
+      "title": "走出山洞的人，和穿髒衣服的盲人",
+      "file": "content/st4.html",
+      "part": "故事篇",
+      "short": "牆上的影子"
+    },
+    {
+      "id": "st5",
+      "label": "故事五",
+      "title": "大猩猩走過去了：只顧著數球的人",
+      "file": "content/st5.html",
+      "part": "故事篇",
+      "short": "大猩猩走過去了"
+    },
+    {
+      "id": "st6",
+      "label": "故事六",
+      "title": "臉上塗了檸檬汁：不知道自己不知道的人",
+      "file": "content/st6.html",
+      "part": "故事篇",
+      "short": "臉上塗了檸檬汁"
+    },
+    {
+      "id": "st7",
+      "label": "故事七",
+      "title": "每一塊木板都換過了：這艘船是誰",
+      "file": "content/st7.html",
+      "part": "故事篇",
+      "short": "每一塊木板都換過了"
+    },
+    {
+      "id": "st8",
+      "label": "故事八",
+      "title": "踩不到同一條河：愛哭的赫拉克利特",
+      "file": "content/st8.html",
+      "part": "故事篇",
+      "short": "同一條河"
+    },
+    {
+      "id": "st9",
+      "label": "故事九",
+      "title": "每天九點都有飼料：羅素的火雞",
+      "file": "content/st9.html",
+      "part": "故事篇",
+      "short": "每天九點都有飼料"
+    },
+    {
+      "id": "st10",
+      "label": "故事十",
+      "title": "騎大象的小人：誰在決定往左走",
+      "file": "content/st10.html",
+      "part": "故事篇",
+      "short": "騎大象的小人"
+    },
+    {
+      "id": "st11",
+      "label": "故事十一",
+      "title": "不要想白熊：越趕越不走的那個東西",
+      "file": "content/st11.html",
+      "part": "故事篇",
+      "short": "不要想白熊"
+    },
+    {
+      "id": "st12",
+      "label": "故事十二",
+      "title": "斑馬為什麼不會胃痛：想獅子想到三點",
+      "file": "content/st12.html",
+      "part": "故事篇",
+      "short": "斑馬不會胃痛"
+    },
+    {
+      "id": "st13",
+      "label": "故事十三",
+      "title": "好好地抽一根菸：醫生說，想抽就抽",
+      "file": "content/st13.html",
+      "part": "故事篇",
+      "short": "好好地抽一根菸"
+    },
+    {
+      "id": "st14",
+      "label": "故事十四",
+      "title": "皇帝也不想起床：馬可·奧理略的筆記本",
+      "file": "content/st14.html",
+      "part": "故事篇",
+      "short": "皇帝也不想起床"
+    },
+    {
+      "id": "st15",
+      "label": "故事十五",
+      "title": "又滾下來的石頭：西西弗斯走下山",
+      "file": "content/st15.html",
+      "part": "故事篇",
+      "short": "又滾下來的石頭"
     }
   ]
 }
