@@ -495,8 +495,32 @@
       ]
     },
     {
-      "id": "st4",
+      "id": "st17",
       "label": "故事一",
+      "title": "每個老師都說，別人是騙子",
+      "file": "content/st17.html",
+      "part": "故事篇",
+      "short": "卡拉瑪人"
+    },
+    {
+      "id": "st18",
+      "label": "故事二",
+      "title": "全城都有，卻借不到的一把種子",
+      "file": "content/st18.html",
+      "part": "故事篇",
+      "short": "借不到的種子"
+    },
+    {
+      "id": "st19",
+      "label": "故事三",
+      "title": "街上聽到的一句話",
+      "file": "content/st19.html",
+      "part": "故事篇",
+      "short": "街上的一句話"
+    },
+    {
+      "id": "st4",
+      "label": "故事四",
       "title": "山洞裡，牆上的影子",
       "file": "content/st4.html",
       "part": "故事篇",
@@ -504,35 +528,131 @@
     },
     {
       "id": "st6",
-      "label": "故事二",
-      "title": "臉上塗了檸檬汁：不知道自己不知道的人",
+      "label": "故事五",
+      "title": "臉上塗了檸檬汁的人",
       "file": "content/st6.html",
       "part": "故事篇",
       "short": "臉上塗了檸檬汁"
     },
     {
-      "id": "st7",
-      "label": "故事三",
-      "title": "每一塊木板都換過了：這艘船是誰",
-      "file": "content/st7.html",
+      "id": "st20",
+      "label": "故事六",
+      "title": "頭髮只梳了一半的她",
+      "file": "content/st20.html",
       "part": "故事篇",
-      "short": "每一塊木板都換過了"
+      "short": "頭髮梳了一半"
+    },
+    {
+      "id": "st21",
+      "label": "故事七",
+      "title": "一瓢水，吵走了佛陀",
+      "file": "content/st21.html",
+      "part": "故事篇",
+      "short": "一瓢水"
     },
     {
       "id": "st8",
-      "label": "故事四",
-      "title": "踩不到同一條河：愛哭的赫拉克利特",
+      "label": "故事八",
+      "title": "踩不到同一條河",
       "file": "content/st8.html",
       "part": "故事篇",
-      "short": "同一條河"
+      "short": "踩不到同一條河"
+    },
+    {
+      "id": "st7",
+      "label": "故事九",
+      "title": "每一塊木板都換過了",
+      "file": "content/st7.html",
+      "part": "故事篇",
+      "short": "木板換過了"
+    },
+    {
+      "id": "st22",
+      "label": "故事十",
+      "title": "不敢睡覺的國王",
+      "file": "content/st22.html",
+      "part": "故事篇",
+      "short": "不敢睡覺的國王"
+    },
+    {
+      "id": "st23",
+      "label": "故事十一",
+      "title": "快要餓死的王子，喝了一碗粥",
+      "file": "content/st23.html",
+      "part": "故事篇",
+      "short": "一碗粥"
     },
     {
       "id": "st16",
-      "label": "故事五",
+      "label": "故事十二",
       "title": "洗腳的那天晚上",
       "file": "content/st16.html",
       "part": "故事篇",
       "short": "洗腳的那天晚上"
+    },
+    {
+      "id": "st24",
+      "label": "故事十三",
+      "title": "一滴也不能灑",
+      "file": "content/st24.html",
+      "part": "故事篇",
+      "short": "一滴也不能灑"
+    },
+    {
+      "id": "st25",
+      "label": "故事十四",
+      "title": "腳受傷的人睡著了，醫生卻一夜沒睡",
+      "file": "content/st25.html",
+      "part": "故事篇",
+      "short": "醫生一夜沒睡"
+    },
+    {
+      "id": "st26",
+      "label": "故事十五",
+      "title": "好安靜的芒果園，好吵的一顆心",
+      "file": "content/st26.html",
+      "part": "故事篇",
+      "short": "好吵的一顆心"
+    },
+    {
+      "id": "st27",
+      "label": "故事十六",
+      "title": "坐著坐著，睡著了",
+      "file": "content/st27.html",
+      "part": "故事篇",
+      "short": "打瞌睡"
+    },
+    {
+      "id": "st28",
+      "label": "故事十七",
+      "title": "森林裡的那條老路",
+      "file": "content/st28.html",
+      "part": "故事篇",
+      "short": "森林裡的老路"
+    },
+    {
+      "id": "st29",
+      "label": "故事十八",
+      "title": "沒有人要去的那個房間",
+      "file": "content/st29.html",
+      "part": "故事篇",
+      "short": "沒人去的房間"
+    },
+    {
+      "id": "st30",
+      "label": "故事十九",
+      "title": "過了河，還把船扛在頭上",
+      "file": "content/st30.html",
+      "part": "故事篇",
+      "short": "扛著船走路"
+    },
+    {
+      "id": "st31",
+      "label": "故事二十",
+      "title": "最後一個晚上，他還在擔心別人",
+      "file": "content/st31.html",
+      "part": "故事篇",
+      "short": "最後一個晚上"
     }
   ]
 }
