@@ -529,7 +529,7 @@ blockquote.gatha{font-family:var(--display);font-size:clamp(22px,6vw,28px);line-
   // 經文出處只顯示經號文字，不連到外部網站
 
   // ===== 版本自動更新：每次打開／切回頁面都檢查 version.json，有新版就自動重新載入 =====
-  var APP_VER = '20261231-0225';
+  var APP_VER = '20261231-0235';
   // ---------- 訪客統計（GoatCounter：不用 cookie、不需同意視窗）----------
   var GC_CODE = 'oldchen';
   (function () {
@@ -551,14 +551,14 @@ blockquote.gatha{font-family:var(--display);font-size:clamp(22px,6vw,28px);line-
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.v || j.v === APP_VER) return;
-      var key = 'reloadedFor';
-      try { if (sessionStorage.getItem(key) === j.v) return; sessionStorage.setItem(key, j.v); } catch (e) {}
-      var n = document.createElement('div'); n.className = 'upd'; n.textContent = '有新內容，更新中…'; document.body.appendChild(n);
-      var u = location.pathname + '?v=' + encodeURIComponent(j.v) + location.hash;
-      setTimeout(function () { location.replace(u); }, 600);
+      var ae = document.activeElement; if (ae && /^(INPUT|TEXTAREA)$/.test(ae.tagName) && ae.value) return; // 正在打字就等下一次
+      // 同一個新版本最多試 3 次，避免一直重新載入
+      try { var q = (sessionStorage.getItem('reloadedFor') || '').split('|'), n = q[0] === j.v ? +q[1] || 0 : 0; if (n >= 3 || (n && Date.now() - (+q[2] || 0) < 50000)) return; sessionStorage.setItem('reloadedFor', j.v + '|' + (n + 1) + '|' + Date.now()); sessionStorage.setItem('keepPos', JSON.stringify({ h: location.hash, y: window.scrollY, t: Date.now() })); } catch (e) { return; }
+      location.replace(location.pathname + '?v=' + encodeURIComponent(j.v) + '-' + Date.now() + location.hash);
     }).catch(function () {});
   }
   checkUpdate();
+  setInterval(function () { if (document.visibilityState === 'visible') checkUpdate(); }, 60000); // 每分鐘自動檢查一次
   if ('serviceWorker' in navigator && location.protocol !== 'file:') { navigator.serviceWorker.register('sw.js').catch(function () {}); }
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') checkUpdate(); });
   window.addEventListener('pageshow', function (e) { if (e.persisted) checkUpdate(); });
@@ -1080,6 +1080,10 @@ blockquote.gatha{font-family:var(--display);font-size:clamp(22px,6vw,28px);line-
 
   // ---------- 返回原處 ----------
   var backBtn = $('#back'), backTo = null, pendingY = null;
+  try { // 自動更新後，回到剛才讀到的地方
+    var kp = JSON.parse(sessionStorage.getItem('keepPos') || 'null'); sessionStorage.removeItem('keepPos');
+    if (kp && kp.h === location.hash && Date.now() - kp.t < 60000 && kp.y > 0) { pendingY = kp.y; setTimeout(function () { if (Math.abs(window.scrollY - kp.y) > 4 && window.scrollY < 50) window.scrollTo(0, kp.y); }, 1200); }
+  } catch (e) {}
   function rememberSpot() { backTo = { ch: curCh, y: window.scrollY }; backBtn.classList.add('show'); }
   backBtn.addEventListener('click', function () {
     if (!backTo) return;
