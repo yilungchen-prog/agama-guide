@@ -529,7 +529,7 @@ blockquote.gatha{font-family:var(--display);font-size:clamp(22px,6vw,28px);line-
   // 經文出處只顯示經號文字，不連到外部網站
 
   // ===== 版本自動更新：每次打開／切回頁面都檢查 version.json，有新版就自動重新載入 =====
-  var APP_VER = '20261231-0235';
+  var APP_VER = '20261231-0305';
   // ---------- 訪客統計（GoatCounter：不用 cookie、不需同意視窗）----------
   var GC_CODE = 'oldchen';
   (function () {
@@ -553,7 +553,7 @@ blockquote.gatha{font-family:var(--display);font-size:clamp(22px,6vw,28px);line-
       if (!j || !j.v || j.v === APP_VER) return;
       var ae = document.activeElement; if (ae && /^(INPUT|TEXTAREA)$/.test(ae.tagName) && ae.value) return; // 正在打字就等下一次
       // 同一個新版本最多試 3 次，避免一直重新載入
-      try { var q = (sessionStorage.getItem('reloadedFor') || '').split('|'), n = q[0] === j.v ? +q[1] || 0 : 0; if (n >= 3 || (n && Date.now() - (+q[2] || 0) < 50000)) return; sessionStorage.setItem('reloadedFor', j.v + '|' + (n + 1) + '|' + Date.now()); sessionStorage.setItem('keepPos', JSON.stringify({ h: location.hash, y: window.scrollY, t: Date.now() })); } catch (e) { return; }
+      try { var q = (sessionStorage.getItem('reloadedFor') || '').split('|'), n = q[0] === j.v ? +q[1] || 0 : 0; if (n >= 3 || (n && Date.now() - (+q[2] || 0) < 50000)) return; sessionStorage.setItem('reloadedFor', j.v + '|' + (n + 1) + '|' + Date.now()); } catch (e) { return; }
       location.replace(location.pathname + '?v=' + encodeURIComponent(j.v) + '-' + Date.now() + location.hash);
     }).catch(function () {});
   }
@@ -631,7 +631,8 @@ blockquote.gatha{font-family:var(--display);font-size:clamp(22px,6vw,28px);line-
     secs.forEach(function (s) { if (s !== dict && s !== tsec) { labelize(s); suttaLinks(s); xrefs(s); terms(s); keywords(s); } });
     fillDict(dict);
     $$('.drill').forEach(renderDrill);
-    route();
+    if (!restorePos()) route();
+    posReady = true;
     if (/printall/.test(location.search)) { secs.forEach(function (x) { x.hidden = x.classList.contains('home') || x.getAttribute('data-ch') === 'dict' || x.getAttribute('data-ch') === 'topics'; }); }
   }
 
@@ -1080,10 +1081,34 @@ blockquote.gatha{font-family:var(--display);font-size:clamp(22px,6vw,28px);line-
 
   // ---------- 返回原處 ----------
   var backBtn = $('#back'), backTo = null, pendingY = null;
-  try { // 自動更新後，回到剛才讀到的地方
-    var kp = JSON.parse(sessionStorage.getItem('keepPos') || 'null'); sessionStorage.removeItem('keepPos');
-    if (kp && kp.h === location.hash && Date.now() - kp.t < 60000 && kp.y > 0) { pendingY = kp.y; setTimeout(function () { if (Math.abs(window.scrollY - kp.y) > 4 && window.scrollY < 50) window.scrollTo(0, kp.y); }, 1200); }
-  } catch (e) {}
+  // ---------- 記住讀到哪裡：離開再回來，直接回到同一個畫面 ----------
+  var POS = null, posReady = false, posTimer = null, sameTab = false, BLK = ':scope h1, :scope h2, :scope h3, :scope p, :scope li, :scope figure';
+  try { POS = JSON.parse(localStorage.getItem('readPos') || 'null'); sameTab = sessionStorage.getItem('tab') === '1'; sessionStorage.setItem('tab', '1'); } catch (e) {}
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  function topLine() { var tb = document.querySelector('.topbar'); return tb ? tb.getBoundingClientRect().bottom : 110; }
+  function savePos() {
+    if (!posReady || !curCh) return;
+    var o = { ch: curCh, y: Math.round(window.scrollY), t: Date.now() }, lim = topLine(), sec = secs[ids.indexOf(curCh)];
+    if (sec && o.y > 60) { var bs = sec.querySelectorAll(BLK); for (var i = 0; i < bs.length; i++) { var rc = bs[i].getBoundingClientRect(); if (rc.height && rc.bottom > lim + 4) { o.i = i; o.d = Math.round(rc.top - lim); o.s = bs[i].textContent.trim().slice(0, 24); break; } } }
+    try { localStorage.setItem('readPos', JSON.stringify(o)); } catch (e) {}
+  }
+  function goPos(o) {
+    var sec = secs[ids.indexOf(o.ch)], el = null;
+    if (sec && o.s) { var bs = sec.querySelectorAll(BLK); el = bs[o.i]; if (!el || el.textContent.trim().slice(0, 24) !== o.s) { el = null; for (var i = 0; i < bs.length; i++) if (bs[i].textContent.trim().slice(0, 24) === o.s) { el = bs[i]; break; } } }
+    window.scrollTo(0, el ? Math.max(0, window.scrollY + el.getBoundingClientRect().top - topLine() - o.d) : o.y);
+  }
+  function restorePos() { // 第一次打開時用；從別的網頁點某一章進來，照樣從那一章開頭看
+    var o = POS, h = decodeURIComponent((location.hash || '').slice(1)); POS = null;
+    if (/printall/.test(location.search) || !o || ids.indexOf(o.ch) < 0 || Date.now() - o.t > 60 * 864e5) return false;
+    if (h && !(sameTab && document.getElementById(h) && document.getElementById(h).closest('.chapter') === secs[ids.indexOf(o.ch)])) return false;
+    if (!h && o.ch !== 'home') { history.replaceState(null, '', location.pathname + location.search + '#' + o.ch); }
+    route();
+    if (o.y > 60) { var moved = false, stop = function () { moved = true; }; ['touchstart', 'wheel', 'keydown'].forEach(function (n) { window.addEventListener(n, stop, { once: true, passive: true }); }); goPos(o); [120, 500, 1300].forEach(function (ms) { setTimeout(function () { if (!moved && curCh === o.ch) goPos(o); }, ms); }); }
+    return true;
+  }
+  window.addEventListener('scroll', function () { if (!posTimer) posTimer = setTimeout(function () { posTimer = null; savePos(); }, 400); }, { passive: true });
+  window.addEventListener('pagehide', savePos);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') savePos(); });
   function rememberSpot() { backTo = { ch: curCh, y: window.scrollY }; backBtn.classList.add('show'); }
   backBtn.addEventListener('click', function () {
     if (!backTo) return;
@@ -1145,6 +1170,7 @@ blockquote.gatha{font-family:var(--display);font-size:clamp(22px,6vw,28px);line-
     track('/' + ch, document.title);
     var cc = chapterOf(ch); $('#where').textContent = cc ? cc.label : (ch === 'dict' ? '辭典' : (ch === 'topics' ? '主題' : ''));
     if (cc) { try { localStorage.setItem('lastCh', ch); } catch (e) {} }
+    if (posReady) setTimeout(savePos, 60);
     if (ch === 'home') {
       var last = null; try { last = localStorage.getItem('lastCh'); } catch (e) {}
       var lc = last && chapterOf(last);
