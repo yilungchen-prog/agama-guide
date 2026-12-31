@@ -655,76 +655,84 @@
    "short": "最後一個晚上"
   },
   {
-   "id": "st32",
-   "label": "現代一",
-   "title": "他偷偷看著一個人",
-   "file": "content/st32.html",
-   "part": "現代篇",
-   "short": "偷偷看學弟"
-  },
-  {
-   "id": "st33",
-   "label": "現代二",
-   "title": "沒有拆的信",
-   "file": "content/st33.html",
-   "part": "現代篇",
-   "short": "沒有拆的信"
-  },
-  {
-   "id": "st34",
-   "label": "現代三",
-   "title": "書架上的那本書",
-   "file": "content/st34.html",
-   "part": "現代篇",
-   "short": "書架上的書"
-  },
-  {
-   "id": "st35",
-   "label": "現代四",
-   "title": "半夜的那扇門",
-   "file": "content/st35.html",
-   "part": "現代篇",
-   "short": "半夜的門"
-  },
-  {
-   "id": "st36",
-   "label": "現代五",
-   "title": "鏡子裡的完美女人",
-   "file": "content/st36.html",
-   "part": "現代篇",
-   "short": "完美女人"
-  },
-  {
-   "id": "st37",
-   "label": "現代六",
-   "title": "我很快樂啊",
-   "file": "content/st37.html",
-   "part": "現代篇",
-   "short": "我很快樂啊"
-  },
-  {
-   "id": "st38",
-   "label": "現代七",
-   "title": "折起來的考卷",
-   "file": "content/st38.html",
-   "part": "現代篇",
-   "short": "折起來的考卷"
-  },
-  {
-   "id": "st39",
-   "label": "現代八",
-   "title": "太單純的人",
-   "file": "content/st39.html",
-   "part": "現代篇",
-   "short": "太單純的人"
-  },
-  {
    "id": "st40",
-   "label": "現代九",
+   "label": "現代一",
    "title": "不要掉下來",
    "file": "content/st40.html",
    "part": "現代篇",
    "short": "不要掉下來"
+  },
+  {
+   "id": "st41",
+   "label": "現代二",
+   "title": "戰爭結束了，他不相信",
+   "file": "content/st41.html",
+   "part": "現代篇",
+   "short": "戰爭結束了"
+  },
+  {
+   "id": "st42",
+   "label": "現代三",
+   "title": "玉米不會騙人",
+   "file": "content/st42.html",
+   "part": "現代篇",
+   "short": "玉米不會騙人"
+  },
+  {
+   "id": "st43",
+   "label": "現代四",
+   "title": "縫在外套裡的書",
+   "file": "content/st43.html",
+   "part": "現代篇",
+   "short": "縫在外套裡的書"
+  },
+  {
+   "id": "st44",
+   "label": "現代五",
+   "title": "送出去的那面金牌",
+   "file": "content/st44.html",
+   "part": "現代篇",
+   "short": "送出去的金牌"
+  },
+  {
+   "id": "st45",
+   "label": "現代六",
+   "title": "月亮背後的那杯咖啡",
+   "file": "content/st45.html",
+   "part": "現代篇",
+   "short": "月亮背後"
+  },
+  {
+   "id": "st46",
+   "label": "現代七",
+   "title": "穿膠鞋的老人",
+   "file": "content/st46.html",
+   "part": "現代篇",
+   "short": "穿膠鞋的老人"
+  },
+  {
+   "id": "st47",
+   "label": "現代八",
+   "title": "監獄裡的菜園",
+   "file": "content/st47.html",
+   "part": "現代篇",
+   "short": "監獄裡的菜園"
+  },
+  {
+   "id": "st48",
+   "label": "現代九",
+   "title": "寫到手斷掉的那個人",
+   "file": "content/st48.html",
+   "part": "現代篇",
+   "short": "寫到手斷掉"
+  },
+  {
+   "id": "st49",
+   "label": "現代十",
+   "title": "那張八百塊的紙",
+   "file": "content/st49.html",
+   "part": "現代篇",
+   "short": "八百塊的紙"
   }
  ]
 }
