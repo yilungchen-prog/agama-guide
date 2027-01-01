@@ -665,34 +665,34 @@
   {
    "id": "st41",
    "label": "現代二",
-   "title": "戰爭結束了，他不相信",
+   "title": "不敢帶回家的玩具",
    "file": "content/st41.html",
    "part": "現代篇",
-   "short": "戰爭結束了"
+   "short": "不敢帶回家的玩具"
   },
   {
    "id": "st42",
    "label": "現代三",
-   "title": "玉米不會騙人",
+   "title": "那張一千萬的假支票",
    "file": "content/st42.html",
    "part": "現代篇",
-   "short": "玉米不會騙人"
+   "short": "那張假支票"
   },
   {
    "id": "st43",
    "label": "現代四",
-   "title": "縫在外套裡的書",
+   "title": "媽媽要的那杯茶",
    "file": "content/st43.html",
    "part": "現代篇",
-   "short": "縫在外套裡的書"
+   "short": "媽媽要的那杯茶"
   },
   {
    "id": "st44",
    "label": "現代五",
-   "title": "送出去的那面金牌",
+   "title": "窗戶裡的那個小孩",
    "file": "content/st44.html",
    "part": "現代篇",
-   "short": "送出去的金牌"
+   "short": "窗戶裡的小孩"
   },
   {
    "id": "st45",
@@ -705,34 +705,34 @@
   {
    "id": "st46",
    "label": "現代七",
-   "title": "穿膠鞋的老人",
+   "title": "他把狗賣了四十塊",
    "file": "content/st46.html",
    "part": "現代篇",
-   "short": "穿膠鞋的老人"
+   "short": "狗賣了四十塊"
   },
   {
    "id": "st47",
    "label": "現代八",
-   "title": "監獄裡的菜園",
+   "title": "馬車頂上的位子",
    "file": "content/st47.html",
    "part": "現代篇",
-   "short": "監獄裡的菜園"
+   "short": "馬車頂上的位子"
   },
   {
    "id": "st48",
    "label": "現代九",
-   "title": "寫到手斷掉的那個人",
+   "title": "六十年前的搖籃曲",
    "file": "content/st48.html",
    "part": "現代篇",
-   "short": "寫到手斷掉"
+   "short": "六十年前的搖籃曲"
   },
   {
    "id": "st49",
    "label": "現代十",
-   "title": "那張八百塊的紙",
+   "title": "麵條上的小洞",
    "file": "content/st49.html",
    "part": "現代篇",
-   "short": "八百塊的紙"
+   "short": "麵條上的小洞"
   }
  ]
 }
