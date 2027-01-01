@@ -733,6 +733,14 @@
    "file": "content/st49.html",
    "part": "現代篇",
    "short": "麵條上的小洞"
+  },
+  {
+   "id": "sc1",
+   "label": "科學一",
+   "title": "誰把那隻豬放進你心裡？",
+   "file": "content/sc1.html",
+   "part": "用科學講佛法",
+   "short": "心裡的那隻豬"
   }
  ]
 }
